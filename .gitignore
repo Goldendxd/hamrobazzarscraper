@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Scrapy
+.scrapy/
+
+# Local configuration and secrets
+.env
+
+# Test and build artifacts
+.pytest_cache/
+build/
+dist/
