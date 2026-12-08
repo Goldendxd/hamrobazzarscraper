@@ -1,1 +1,2 @@
-Scrapy>=2.11,<3.0
+Scrapy>=2.13,<3.0
+scrapy-playwright>=0.0.44,<1.0

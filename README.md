@@ -1,7 +1,13 @@
 # Hamrobazaar Scraper
 
-A starter Scrapy project for Hamrobazaar. The spider is currently a scaffold and
-does not yet extract or save listings.
+A Scrapy project that collects bike-related product listings from Hamrobazaar's
+product search API. It cleans listing names and removes duplicate listings by ID.
+
+## Requirements
+
+- Python
+- Scrapy 2.13 or newer (below 3.0)
+- Scrapy-Playwright
 
 ## Setup
 
@@ -14,14 +20,51 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-## Run
+The project configures Scrapy-Playwright as a download handler. The current
+spider uses the site's API directly and does not launch a browser. If you add
+requests that use Playwright, install its Chromium browser after installing the
+Python dependencies:
 
-Run Scrapy commands from the `hbscraper` directory:
+```powershell
+python -m playwright install chromium
+```
+
+On macOS or Linux, activate the environment with:
+
+```sh
+source .venv/bin/activate
+```
+
+## Crawl
+
+Run Scrapy commands from the project directory:
 
 ```powershell
 Set-Location .\hbscraper
-scrapy list
-scrapy crawl hbspider
+python -m scrapy list
+python -m scrapy crawl hbspider -O listings.json
 ```
 
-The spider implementation is in `hbscraper/spiders/hbspider.py`.
+The crawl searches for "bike" listings and writes the results to
+`hbscraper/listings.json`. The `-O` option overwrites that output file on each
+run. Crawling depends on Hamrobazaar's API being available and may be affected
+by changes to the site.
+
+## Dataset
+
+[`hbscraper/cleandata.json`](hbscraper/cleandata.json) is a cleaned sample dataset
+containing 332 unique listings. Each listing has these fields:
+
+| Field | Description |
+| --- | --- |
+| `name` | Cleaned listing title |
+| `price` | Listing price |
+| `brand` | Brand, when provided |
+| `category` | Listing category |
+| `id` | Listing identifier |
+
+## Responsible use
+
+Use the scraper considerately and follow Hamrobazaar's terms and applicable
+rules. The project includes request delays and throttling; avoid increasing the
+request rate unnecessarily.

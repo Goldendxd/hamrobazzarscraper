@@ -1,13 +1,10 @@
-# Define here the models for your scraped items
-#
-# See documentation in:
-# https://docs.scrapy.org/en/latest/topics/items.html
-
-from dataclasses import dataclass
+# items.py
+import scrapy
 
 
-@dataclass
-class HbscraperItem:
-    # define the fields for your item here like:
-    # name: str | None = None
-    pass
+class BikeItem(scrapy.Item):
+    name = scrapy.Field()
+    price = scrapy.Field()
+    brand = scrapy.Field()
+    category = scrapy.Field()
+    id = scrapy.Field()
